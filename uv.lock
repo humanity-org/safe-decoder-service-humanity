@@ -2605,7 +2605,7 @@ requires-dist = [
     { name = "periodiq", specifier = "==0.14.0" },
     { name = "pydantic-settings", specifier = "==2.14.1" },
     { name = "redis", extras = ["hiredis"], specifier = "==6.4.0" },
-    { name = "safe-eth-py", specifier = "==7.21.0" },
+    { name = "safe-eth-py", git = "https://github.com/humanity-org/humanity-eth-py.git?rev=humanity-blockscout-7.21.0" },
     { name = "setuptools", specifier = ">=75.0.0,<82" },
     { name = "sqladmin", extras = ["full"], specifier = "==0.26.0" },
     { name = "sqlmodel", specifier = "==0.0.38" },
@@ -2630,17 +2630,13 @@ dev = [
 [[package]]
 name = "safe-eth-py"
 version = "7.21.0"
-source = { registry = "https://pypi.org/simple" }
+source = { git = "https://github.com/humanity-org/humanity-eth-py.git?rev=humanity-blockscout-7.21.0#e172a2b04056867250c5bebaa536a47c9ff4c6be" }
 dependencies = [
     { name = "packaging" },
     { name = "py-evm" },
     { name = "requests" },
     { name = "safe-pysha3" },
     { name = "web3" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/ce/e0/36d6cf327c2fc3c147cc180045f64c36ece11fffaafb7b37a59c73280720/safe_eth_py-7.21.0.tar.gz", hash = "sha256:eae30ddb1ac70e1c08dc47e42eccfcc7958f4b72b0a4ee27eaeecc73afcecc42", size = 843797, upload-time = "2026-04-22T16:02:10.59Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/18/57/bbc0f1038d2aa253008657d07195feede76f8445fc087b02cc3362e4decd/safe_eth_py-7.21.0-py3-none-any.whl", hash = "sha256:f7c40a705c427450e49f535496f9d8b5538f7c360f88525fb97cd37d1741742e", size = 965477, upload-time = "2026-04-22T16:02:12.204Z" },
 ]
 
 [[package]]
