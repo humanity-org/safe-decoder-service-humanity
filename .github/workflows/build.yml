@@ -1,0 +1,24 @@
+# Build the safe-decoder-service-humanity image and roll the ECS services.
+# Reusable workflow lives in humanity-org/devops; see docs/app-cicd.md there.
+name: build
+
+on:
+  push:
+    branches: [staging, production]
+
+jobs:
+  image:
+    uses: humanity-org/devops/.github/workflows/reusable-image-build.yml@main
+    with:
+      image-name: safe-decoder-service-humanity
+      dockerfile: docker/web/Dockerfile
+      # Task defs reference the floating branch tag; after the push the
+      # workflow force-redeploys these services (skipped if the cluster
+      # doesn't exist yet - first bring-up follows terraform/safe/RUNBOOK.md).
+      ecs-cluster: safe-${{ github.ref_name }}
+      ecs-services: >-
+        safe-${{ github.ref_name }}-decoder-web
+        safe-${{ github.ref_name }}-decoder-worker
+    permissions:
+      id-token: write
+      contents: read
